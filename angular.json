@@ -48,6 +48,11 @@
             "assets": [
               "src/robots.txt",
               "src/sitemap.xml",
+              {
+                "glob": "og-image.png",
+                "input": "public",
+                "output": "/"
+              },
               "src/assets"
             ],
             "styles": [
@@ -117,6 +122,11 @@
             "assets": [
               "src/robots.txt",
               "src/sitemap.xml",
+              {
+                "glob": "og-image.png",
+                "input": "public",
+                "output": "/"
+              },
               "src/assets"
             ],
             "styles": [

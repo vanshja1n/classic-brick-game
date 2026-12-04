@@ -1,0 +1,113 @@
+<div class="keyboard"
+     [style.margin-top.px]='filling'>
+    <t-button className="btn-md"
+              [active$]="keyboardQuery.up$"
+              [arrowButton]="ArrowButton.UP"
+              (mousedown)="mouseDown('Up')"
+              (mouseup)="mouseUp('Up')"
+              (mouseleave)="mouseLeave('Up')"
+              (touchstart)="touchStart($event, 'Up')"
+              (touchend)="touchEnd($event, 'Up')"
+              (touchcancel)="touchEnd($event, 'Up')"
+              [top]="18"
+              [left]="333"
+              [isAbsolute]="true">
+        Rotation
+    </t-button>
+    <t-button className="btn-md"
+              [active$]="keyboardQuery.down$"
+              [arrowButton]="ArrowButton.DOWN"
+              (mousedown)="mouseDown('Down')"
+              (mouseup)="mouseUp('Down')"
+              (mouseleave)="mouseLeave('Down')"
+              (touchstart)="touchStart($event, 'Down')"
+              (touchend)="touchEnd($event, 'Down')"
+              (touchcancel)="touchEnd($event, 'Down')"
+              [top]="176"
+              [left]="333">
+        Down
+    </t-button>
+    <t-button className="btn-md"
+              [active$]="keyboardQuery.left$"
+              [arrowButton]="ArrowButton.LEFT"
+              (mousedown)="mouseDown('Left')"
+              (mouseup)="mouseUp('Left')"
+              (mouseleave)="mouseLeave('Left')"
+              (touchstart)="touchStart($event, 'Left')"
+              (touchend)="touchEnd($event, 'Left')"
+              (touchcancel)="touchEnd($event, 'Left')"
+              [top]="97"
+              [left]="254">
+        Left
+    </t-button>
+    <t-button className="btn-md"
+              [active$]="keyboardQuery.right$"
+              [arrowButton]="ArrowButton.RIGHT"
+              (mousedown)="mouseDown('Right')"
+              (mouseup)="mouseUp('Right')"
+              (mouseleave)="mouseLeave('Right')"
+              (touchstart)="touchStart($event, 'Right')"
+              (touchend)="touchEnd($event, 'Right')"
+              (touchcancel)="touchEnd($event, 'Right')"
+              [top]="97"
+              [left]="412">
+        Right
+    </t-button>
+
+    <!-- 4 subtle directional triangles in the center gap of the D-pad -->
+    <div class="dpad-center" aria-hidden="true">
+        <span class="tri tri-up"></span>
+        <span class="tri tri-right"></span>
+        <span class="tri tri-down"></span>
+        <span class="tri tri-left"></span>
+    </div>
+
+    <t-button className="btn-lg"
+              [active$]="keyboardQuery.drop$"
+              (mousedown)="mouseDown('Space')"
+              (mouseup)="mouseUp('Space')"
+              (mouseleave)="mouseLeave('Space')"
+              (touchstart)="touchStart($event, 'Space')"
+              (touchend)="touchEnd($event, 'Space')"
+              (touchcancel)="touchEnd($event, 'Space')"
+              [top]="96"
+              [left]="66">
+        Drop (SPACE)
+    </t-button>
+    <t-button className="btn-sm"
+              [active$]="keyboardQuery.reset$"
+              (mousedown)="mouseDown('Reset')"
+              (mouseup)="mouseUp('Reset')"
+              (mouseleave)="mouseLeave('Reset')"
+              (touchstart)="touchStart($event, 'Reset')"
+              (touchend)="touchEnd($event, 'Reset')"
+              (touchcancel)="touchEnd($event, 'Reset')"
+              [top]="6"
+              [left]="196">
+        Reset (R)
+    </t-button>
+    <t-button className="btn-sm"
+              [active$]="keyboardQuery.sound$"
+              (mousedown)="mouseDown('Sound')"
+              (mouseup)="mouseUp('Sound')"
+              (mouseleave)="mouseLeave('Sound')"
+              (touchstart)="touchStart($event, 'Sound')"
+              (touchend)="touchEnd($event, 'Sound')"
+              (touchcancel)="touchEnd($event, 'Sound')"
+              [top]="6"
+              [left]="112">
+        Sound (S)
+    </t-button>
+    <t-button className="btn-sm"
+              [active$]="keyboardQuery.pause$"
+              (mousedown)="mouseDown('Pause')"
+              (mouseup)="mouseUp('Pause')"
+              (mouseleave)="mouseLeave('Pause')"
+              (touchstart)="touchStart($event, 'Pause')"
+              (touchend)="touchEnd($event, 'Pause')"
+              (touchcancel)="touchEnd($event, 'Pause')"
+              [top]="6"
+              [left]="28">
+        Pause (P)
+    </t-button>
+</div>

@@ -1,0 +1,55 @@
+.keyboard {
+  width: 500px;
+  height: 274px;
+  margin: 10px auto 0;
+  position: relative;
+}
+
+.dpad-center {
+  position: absolute;
+  top: 136px;
+  left: 372px;
+  width: 36px;
+  height: 36px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.tri {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+.tri-up {
+  top: 1px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 0 5px 7px 5px;
+  border-color: transparent transparent rgba(255, 255, 255, 0.55) transparent;
+}
+
+.tri-down {
+  bottom: 1px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 7px 5px 0 5px;
+  border-color: rgba(255, 255, 255, 0.55) transparent transparent transparent;
+}
+
+.tri-left {
+  left: 1px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 5px 7px 5px 0;
+  border-color: transparent rgba(255, 255, 255, 0.55) transparent transparent;
+}
+
+.tri-right {
+  right: 1px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 5px 0 5px 7px;
+  border-color: transparent transparent transparent rgba(255, 255, 255, 0.55);
+}

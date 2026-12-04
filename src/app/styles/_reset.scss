@@ -1,0 +1,135 @@
+:root {
+  --bg-page: #F6F3EC;
+  --text-primary: #2B2D31;
+  --text-secondary: #43464E;
+  --text-muted: #787C85;
+  --accent-orange: #F2931B;
+  --accent-amber: #F8B838;
+  --surface-utility: rgba(255, 255, 255, 0.72);
+  --surface-utility-hover: #FFFFFF;
+  --border-utility: rgba(43, 45, 49, 0.1);
+  --bar-bg: rgba(255, 255, 255, 0.72);
+  --keycap-bg: rgba(255, 255, 255, 0.92);
+  --keycap-border: rgba(43, 45, 49, 0.08);
+  --keycap-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --cloud-fill: #FDFBF5;
+  --cloud-shade: #F2E7D5;
+  --cloud-outline: #DFCEB6;
+  --skyline-fill: #EAE0CE;
+  --skyline-window: #F6F3EC;
+  --card-bg: rgba(255, 255, 255, 0.56);
+  --card-border: rgba(43, 45, 49, 0.1);
+  --divider: rgba(43, 45, 49, 0.1);
+  --vignette: radial-gradient(ellipse at center, transparent 52%, rgba(72, 58, 36, 0.075) 100%);
+  --grain-opacity: 0.032;
+}
+
+html.dark-theme {
+  --bg-page: #16181C;
+  --text-primary: #EAE6DF;
+  --text-secondary: #B4B9C4;
+  --text-muted: #7E8490;
+  --accent-orange: #F59E0B;
+  --accent-amber: #FBBF24;
+  --surface-utility: #24272F;
+  --surface-utility-hover: #2E323D;
+  --border-utility: rgba(255, 255, 255, 0.09);
+  --bar-bg: rgba(255, 255, 255, 0.06);
+  --keycap-bg: rgba(255, 255, 255, 0.08);
+  --keycap-border: rgba(255, 255, 255, 0.1);
+  --keycap-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --cloud-fill: #20232A;
+  --cloud-shade: #1B1E24;
+  --cloud-outline: #2B303A;
+  --skyline-fill: #1E2128;
+  --skyline-window: #16181C;
+  --card-bg: rgba(255, 255, 255, 0.035);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --divider: rgba(255, 255, 255, 0.09);
+  --vignette: radial-gradient(ellipse at center, transparent 48%, rgba(0, 0, 0, 0.42) 100%);
+  --grain-opacity: 0.045;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg-page);
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  padding: 0;
+  margin: 0;
+  font: 16px/1.5 "Inter", "Helvetica Neue", "Helvetica", "Arial", sans-serif;
+  overflow-x: hidden;
+  overflow-y: auto;
+  cursor: default;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  direction: ltr;
+  text-align: left;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  position: relative;
+  min-height: 100dvh;
+
+  // Soft paper vignette
+  &::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: var(--vignette);
+    z-index: 0;
+  }
+
+  // Subtle matte paper grain texture
+  &::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 180px 180px;
+  }
+}
+
+app-root {
+  position: relative;
+  z-index: 1;
+  display: block;
+}
+
+.state {
+  width: 108px;
+  position: absolute;
+  top: 0;
+  right: 15px;
+  font: 20px/1 "Helvetica Neue", "Helvetica", "Arial", sans-serif;
+  color: #161b14;
+
+  p {
+    line-height: 47px;
+    height: 57px;
+    padding: 10px 0 0;
+    white-space: nowrap;
+    clear: both;
+    font-size: 20px;
+  }
+
+  .last-row {
+    position: absolute;
+    width: 114px;
+    top: 426px;
+    left: 0;
+  }
+}

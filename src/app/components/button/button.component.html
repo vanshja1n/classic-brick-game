@@ -1,0 +1,10 @@
+<div [ngClass]="['button', className]"
+     [style.top.px]="top"
+     [style.left.px]="left">
+
+    <i [class.active]="active$ | async"></i>
+
+    <span [class.absolute]="isAbsolute">
+        <ng-content></ng-content>
+    </span>
+</div>

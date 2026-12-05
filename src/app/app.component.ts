@@ -61,14 +61,14 @@ export class AppComponent implements OnInit {
     if (!this._isBrowser) {
       return;
     }
-    const { points, max, speed, clearedLines } = this._tetrisQuery.raw;
+    const { points, max } = this._tetrisQuery.raw;
     const url = window.location.href.split('#')[0];
-    const hasProgress = points > 0 || clearedLines > 0;
     const lines = ['🧱 Classic Brick Game'];
 
-    if (hasProgress) {
-      lines.push(max > 0 ? `🏆 Score: ${points} | High Score: ${max}` : `🏆 Score: ${points}`);
-      lines.push(`⚡ Level: ${speed} | Lines: ${clearedLines}`);
+    if (points > 0 && max > 0) {
+      lines.push(`🏆 Score: ${points} | High Score: ${max}`);
+    } else if (points > 0) {
+      lines.push(`🏆 Score: ${points}`);
     } else if (max > 0) {
       lines.push(`🏆 High Score: ${max}`);
     }

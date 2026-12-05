@@ -63,14 +63,21 @@ export class AppComponent implements OnInit {
     }
     const { points, max, speed, clearedLines } = this._tetrisQuery.raw;
     const url = window.location.href.split('#')[0];
-    const summary = [
-      '🧱 Classic Brick Game',
-      `🏆 Score: ${points} | High Score: ${max}`,
-      `⚡ Level: ${speed} | Lines: ${clearedLines}`,
-      url ? `Play free: ${url}` : ''
-    ]
-      .filter(Boolean)
-      .join('\n');
+    const hasProgress = points > 0 || clearedLines > 0;
+    const lines = ['🧱 Classic Brick Game'];
+
+    if (hasProgress) {
+      lines.push(max > 0 ? `🏆 Score: ${points} | High Score: ${max}` : `🏆 Score: ${points}`);
+      lines.push(`⚡ Level: ${speed} | Lines: ${clearedLines}`);
+    } else if (max > 0) {
+      lines.push(`🏆 High Score: ${max}`);
+    }
+
+    if (url) {
+      lines.push(`Play free: ${url}`);
+    }
+
+    const summary = lines.join('\n');
 
     this._copyToClipboard(summary).then(() => {
       this.copied = true;
